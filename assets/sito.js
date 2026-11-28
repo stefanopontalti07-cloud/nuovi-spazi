@@ -183,10 +183,14 @@
   });
 
   /* ---------- mappa a due click (automazioni/prodotti/privacy-sito) ---------- */
+  /* con il consenso della schermata dei cookie (assets/cookie.js) la mappa si apre da sola, senza focus;
+     se il consenso viene tolto da «Preferenze cookie», si richiude e torna il bottone */
+  var consenso = window.NSConsenso;
   [].forEach.call(document.querySelectorAll('.due-click'), function (box) {
     var b = box.querySelector('.due-click__bottone');
     if (!b) return;
-    b.addEventListener('click', function () {
+    var apri = function (conFocus) {
+      if (box.querySelector('iframe')) return;
       var f = document.createElement('iframe');
       f.src = box.dataset.src;
       f.title = box.dataset.titolo || 'Mappa';
@@ -195,7 +199,14 @@
       f.allowFullscreen = true;
       box.appendChild(f);
       box.querySelector('.due-click__dentro').hidden = true;
-      f.focus();
+      if (conFocus) f.focus();
+    };
+    b.addEventListener('click', function () { apri(true); });
+    if (consenso && consenso.mappa()) apri(false);
+    document.addEventListener('ns-consenso', function (ev) {
+      if (ev.detail.mappa) { apri(false); return; }
+      var f = box.querySelector('iframe');
+      if (f) { f.remove(); box.querySelector('.due-click__dentro').hidden = false; }
     });
   });
 

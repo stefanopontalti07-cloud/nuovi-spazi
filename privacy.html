@@ -40,7 +40,7 @@
 <main id="contenuto">
 <div class="fascia carta testa"><div class="giro testo-lungo">
 <h1>Privacy e cookie</h1>
-<p class="data">Aggiornata il 3 ottobre 2026</p>
+<p class="data">Aggiornata il 28 novembre 2026</p>
 </div></div>
 <div class="giro testo-lungo">
 
@@ -81,7 +81,10 @@ Il sito non registra né legge il messaggio.</p>
 <a href="https://policies.google.com/privacy?hl=it" rel="noopener">sua informativa</a>. Se non vuoi, puoi usare
 il collegamento «Apri in Google Maps» oppure l’indirizzo scritto sulla pagina. Nelle pagine degli immobili il collegamento
 «Guarda la zona sulla mappa» apre OpenStreetMap in un’altra scheda, solo se lo premi.<br>
-<em>Base giuridica:</em> il tuo consenso, dato con il clic (art. 6.1.a GDPR). Vale solo per quella visita.</p>
+Se nella schermata dei cookie scegli «Accetta tutti», oppure spunti «Mappa di Google» in «Scegli», la mappa si apre
+da sola ogni volta che arrivi ai contatti.<br>
+<em>Base giuridica:</em> il tuo consenso (art. 6.1.a GDPR): dato col clic su «Mostra la mappa» vale per quella visita, dato
+nella schermata dei cookie vale 6 mesi. Lo ritiri quando vuoi da «Preferenze cookie», in fondo a ogni pagina: la mappa si chiude subito.</p>
 
 <h3>Area riservata</h3>
 <p>L’area riservata serve solo all’agenzia per pubblicare gli annunci. In questa anteprima del sito è una prova aperta a tutti:
@@ -89,14 +92,23 @@ gli annunci e le foto che ci metti restano nella memoria del tuo browser, non ve
 con il bottone «Cancella la prova».</p>
 
 <h2>Cookie</h2>
-<p>Questo sito <strong>non usa cookie di profilazione né di statistica</strong> e non ha pixel pubblicitari. Per questo
-non ti mostra il banner: secondo le linee guida del Garante del 10 giugno 2021 il consenso serve solo per i cookie
-che non sono tecnici.</p>
+<p>Questo sito <strong>non usa cookie di profilazione né di statistica</strong> e non ha pixel pubblicitari. L’unica cosa
+facoltativa è la mappa di Google nei contatti, che usa i cookie di Google. Per questo, alla prima visita, una piccola schermata
+ti chiede cosa preferisci, come prevedono le linee guida del Garante del 10 giugno 2021:</p>
+<ul>
+  <li><strong>Accetta tutti</strong>: la mappa di Google si apre da sola;</li>
+  <li><strong>Rifiuta</strong>, oppure la <strong>X</strong> in alto: solo i cookie tecnici; la mappa la apri tu, se vuoi, con «Mostra la mappa»;</li>
+  <li><strong>Scegli</strong>: decidi voce per voce e premi «Salva le scelte».</li>
+</ul>
+<p>Puoi continuare a guardare il sito senza rispondere: finché non scegli, vale come un rifiuto. La tua scelta resta per 6 mesi,
+poi te la richiediamo; la cambi quando vuoi da «Preferenze cookie», in fondo a ogni pagina.</p>
 <table>
   <thead><tr><th>Cosa</th><th>A cosa serve</th><th>Quanto dura</th></tr></thead>
   <tbody>
     <tr><td>Nessun cookie impostato dal sito</td><td>—</td><td>—</td></tr>
-    <tr><td>Memoria del browser (localStorage e IndexedDB)</td><td>solo se usi la prova dell’area riservata: tiene gli annunci di prova, le foto e le modifiche che fai</td><td>finché non la cancelli, dal sito o dal browser</td></tr>
+    <tr><td>Memoria del browser (localStorage, «ns-cookie»)</td><td>tecnico: ricorda la tua scelta nella schermata dei cookie, così non te la chiediamo a ogni pagina</td><td>6 mesi, o finché non la cancelli dal browser</td></tr>
+    <tr><td>Memoria del browser (localStorage e IndexedDB)</td><td>tecnico, solo se usi la prova dell’area riservata: tiene gli annunci di prova, le foto e le modifiche che fai</td><td>finché non la cancelli, dal sito o dal browser</td></tr>
+    <tr><td>Cookie di Google (mappa)</td><td>di terze parti, solo col tuo consenso: li imposta Google quando la mappa si apre, secondo la <a href="https://policies.google.com/technologies/cookies?hl=it" rel="noopener">sua pagina sui cookie</a></td><td>li decide Google</td></tr>
   </tbody>
 </table>
 <p>I caratteri tipografici sono ospitati sul nostro server: aprire il sito non contatta servizi esterni come Google Fonts.
@@ -136,11 +148,13 @@ trattamento o riceverli in un formato leggibile (articoli 15-22 del GDPR), e rit
       <a href="mailto:info@nuovispazi.eu">info@nuovispazi.eu</a> · associata FIMAA</p>
     <div class="piede__link">
       <a href="privacy.html">Privacy e cookie</a>
+      <button type="button" class="piede__cookie" data-preferenze-cookie>Preferenze cookie</button>
       <a href="area-riservata.html">Area riservata</a>
       <span>Sito di Stefano Pontalti, Civezzano</span>
     </div>
   </div>
 </footer>
+<script src="assets/cookie.js" data-radice=""></script>
 
 </body>
 </html>
